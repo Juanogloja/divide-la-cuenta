@@ -1,1 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tab Split · Juano Labs</title><link rel="stylesheet" href="./app.css"><script src="app.js" defer></script><style>.rows{display:grid;gap:.6rem}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr) auto;align-items:end;gap:.5rem}.row input{width:100%;box-sizing:border-box}.split{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid #8884;overflow-wrap:anywhere}.split strong{white-space:nowrap}.remove{font-size:.88em}@media(max-width:430px){.row{grid-template-columns:1fr 4.3rem}.remove{grid-column:1/-1;justify-self:start}}</style></head><body><main class="shell"><header class="top"><a href="https://juano-labs.juano-xd-gl.chatgpt.site/">← Juano Labs</a><h1>Tab Split</h1><p>Split a bill equally or give each person a different share.</p></header><form class="panel" id="form"><div class="field"><label for="subtotal">Subtotal before extras (USD)</label><input id="subtotal" type="text" inputmode="decimal" required placeholder="30.00" maxlength="13"></div><div class="field"><label for="impuesto">Tax, if not already included (USD)</label><input id="impuesto" type="text" inputmode="decimal" placeholder="Optional" maxlength="13"></div><div class="field"><label for="propina">Tip, if applicable (USD)</label><input id="propina" type="text" inputmode="decimal" placeholder="Optional" maxlength="13"></div><h2>People</h2><p>Use 1 share per person for an even split. Someone with 2 shares pays twice as much as someone with 1.</p><div class="rows" id="personas"></div><div class="actions"><button id="agregar" type="button">Add person</button><button type="submit">Calculate</button></div><p id="error" role="alert" hidden></p></form><section class="panel result" id="resultado" hidden aria-labelledby="titulo"><h2 id="titulo">Total: <span id="total"></span></h2><div id="montos"></div><p id="detalle"></p></section><footer><small><a href="https://www.instagram.com/diegx_xd_gl/" target="_blank" rel="noopener noreferrer">Follow @diegx_xd_gl</a></small></footer></main></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divide la Cuenta · Calculadora para dividir la cuenta entre amigos · Juano Labs</title>
+<meta name="description" content="Divide la cuenta del restaurante a partes iguales o por lo que comió cada uno. Con IVA, propina y servicio, exacto al centavo. Envíalo por WhatsApp.">
+<meta property="og:title" content="Divide la Cuenta 🧾 · Cuentas claras, amistades largas">
+<meta property="og:description" content="Partes iguales o por consumo, con IVA y propina. Exacto al centavo.">
+<meta property="og:image" content="https://juanogloja.github.io/divide-la-cuenta/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="assets/jl.css">
+<style>
+.people{display:flex;flex-wrap:wrap;gap:.5rem}
+.person{display:flex;align-items:center;gap:.35rem;padding:.3rem .35rem .3rem .3rem;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.person .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:1rem;background:var(--c)}
+.person input{width:7.5rem;background:none;border:0;outline:none;font-weight:750}
+.person .sh{width:3.2rem;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:.15rem .3rem;text-align:center}
+.person button{border:0;background:none;cursor:pointer;color:var(--dim);font-size:1rem;padding:0 .3rem}
+.person button.av{padding:0;border:0;cursor:pointer;color:inherit}
+.items{display:grid;gap:.5rem}
+.item{display:grid;grid-template-columns:1fr 7rem auto;gap:.4rem;align-items:center;padding:.6rem;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.item .who{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem}
+.item .who button{font-size:.78rem;padding:.25rem .55rem;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.item .who button[aria-pressed=true]{background:var(--c);color:#111;border-color:transparent}
+.res{display:grid;gap:.45rem}
+.res .r{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.75rem .9rem;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.res .r b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.res .r .n{display:flex;align-items:center;gap:.5rem;font-weight:750}
+.res .r .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);font-size:.9rem}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.tot div{padding:.6rem;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.tot span{display:block;font:700 .62rem var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.tot b{font-variant-numeric:tabular-nums}
+</style>
+<script defer src="assets/jl.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-repo="divide-la-cuenta">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Cuentas claras, amistades largas</span>
+    <h1>¿Cuánto pone <span class="g">cada uno</span>?</h1>
+    <p class="lead">A partes iguales o por lo que comió cada quien. Con IVA, servicio y propina. Exacto al centavo y listo para mandar al grupo.</p>
+  </section>
+  <div class="grid2">
+    <section class="card stack" aria-label="Datos de la cuenta">
+      <div class="chips" id="modos">
+        <button class="chip" type="button" data-m="igual" aria-pressed="true">⚖️ Partes iguales</button>
+        <button class="chip" type="button" data-m="consumo" aria-pressed="false">🍔 Por consumo</button>
+      </div>
+      <div>
+        <div class="row between"><span class="l" style="margin:0">Personas</span><button class="btn sm" id="addPersona" type="button">+ Persona</button></div>
+        <div class="people" id="personas" style="margin-top:.6rem"></div>
+        <p class="dim" id="ayudaPartes" style="font-size:.8rem;margin:.4rem 0 0">El número junto a cada nombre son sus “partes” (ej. 2 si paga por dos).</p>
+      </div>
+      <div id="boxTotal">
+        <label class="l" for="subtotal">Subtotal (sin impuestos)</label>
+        <input class="in" id="subtotal" inputmode="decimal" placeholder="0.00" value="84.50">
+      </div>
+      <div id="boxItems" hidden>
+        <div class="row between"><span class="l" style="margin:0">Platos y bebidas</span><button class="btn sm" id="addItem" type="button">+ Ítem</button></div>
+        <div class="items" id="items" style="margin-top:.6rem"></div>
+      </div>
+      <div class="row" style="align-items:end">
+        <div style="flex:1;min-width:120px"><label class="l" for="iva">IVA / impuesto %</label><input class="in" id="iva" inputmode="decimal" value="15"></div>
+        <div style="flex:1;min-width:120px"><label class="l" for="servicio">Servicio %</label><input class="in" id="servicio" inputmode="decimal" value="10"></div>
+        <div style="flex:1;min-width:120px"><label class="l" for="moneda">Moneda</label>
+          <select class="in" id="moneda"><option>USD</option><option>EUR</option><option>MXN</option><option>COP</option><option>PEN</option><option>ARS</option><option>CLP</option></select></div>
+      </div>
+      <div><span class="l">Propina extra</span><div class="chips" id="propinas"></div></div>
+    </section>
+    <section class="card stack" aria-live="polite" aria-label="Resultado">
+      <h2 class="t">Resultado</h2>
+      <p class="err" id="error" hidden></p>
+      <div class="tot"><div><span>Subtotal</span><b id="tSub">—</b></div><div><span>Extras</span><b id="tExt">—</b></div><div><span>Total</span><b id="tTot" class="g">—</b></div></div>
+      <div class="res" id="resultado"></div>
+      <div class="row">
+        <button class="btn p" id="whatsapp" type="button">💬 Mandar al grupo</button>
+        <button class="btn" id="copiar" type="button">📋 Copiar</button>
+        <button class="btn ghost" id="historia" type="button">📲 Historia</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
