@@ -1,17 +1,11 @@
-# Divide la cuenta
+# Tab Split
 
-Reparte una cuenta en partes iguales o ponderadas, al centavo.
+Enter a subtotal, optional tax and tip, and the shares for each person. The results reconcile to the cent.
 
-[Probar la demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/divide-la-cuenta/index.html) · [Ver Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
+[Try the live demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/divide-la-cuenta/) · [Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
 
-## Cómo usarlo
+## Run it locally
 
-Escribe el subtotal y, si corresponde, agrega los importes de impuestos y propina. Añade las personas y asigna el número de partes a cada una. Pulsa **Calcular**.
+From this folder, run `python3 -m http.server 8080` and open http://localhost:8080/. No package install or API key is needed.
 
-## Cómo ejecutarlo
-
-Sirve esta carpeta con cualquier servidor de archivos estáticos y abre index.html. Por ejemplo, ejecuta python -m http.server 8000 desde esta carpeta y abre http://localhost:8000. No hay paso de compilación ni dependencias externas. Si activas GitHub Pages, selecciona la rama principal y la carpeta raíz (/).
-
-## Juano Labs
-
-[Instagram · @diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)
+Made something cool? Tag **[@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** on Instagram.

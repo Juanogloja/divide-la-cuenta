@@ -141,3 +141,31 @@ input,select,textarea{accent-color:var(--accent)}
  .foot-bottom{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Three launch cards: distinct CSS illustrations, readable without motion. */
+.premieres{min-width:0;scroll-margin-top:1rem;padding:.75rem;background:#221e1e;border:1px solid #443735;border-radius:1.15rem}
+.premiere-head{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.35rem .35rem .8rem}
+.premiere-head h2{font:820 clamp(1rem,2.2vw,1.5rem)/1.05 var(--sans);letter-spacing:-.045em;margin:0}
+.premiere-head>span,.premiere-kicker{font:700 .64rem/1.25 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.premiere-head>span{color:#d8aaa4;white-space:nowrap}
+.premiere{display:grid;grid-template-columns:clamp(3.3rem,8vw,6.2rem) minmax(0,1fr) auto;gap:.8rem;align-items:center;min-height:6rem;padding:.6rem .85rem .6rem .6rem;text-decoration:none;color:#fff4ec;background:#302827;border:1px solid #56413e;border-radius:.75rem;transition:background .2s}
+.premiere+.premiere{margin-top:.45rem}.premiere:hover{background:#44312e}.premiere:focus-visible{outline-offset:2px}
+.premiere-copy{display:grid;gap:.23rem}.premiere-kicker,.premiere-go{color:#ffd0ae}
+.premiere strong{font-size:clamp(1rem,2vw,1.42rem);letter-spacing:-.04em;line-height:1.04}
+.premiere small{font-size:.81rem;line-height:1.28;color:#e9d8d3}
+.premiere-art{height:100%;min-height:4.35rem;overflow:hidden;position:relative;display:grid;place-items:center;border-radius:.45rem}
+.premiere-art i{position:absolute;display:block}
+.premiere-orb .premiere-art{background:radial-gradient(circle,#f7ffff 4%,#7df5f9 10%,#3268e2 24%,#233265 40%,#130e30 70%)}
+.premiere-orb i{width:68%;height:35%;border:1px solid #b6d6ff;border-radius:50%;transform:rotate(-35deg)}
+.premiere-orb i:nth-child(2){transform:rotate(35deg)}.premiere-orb i:nth-child(3){transform:rotate(90deg);width:44%}
+.premiere-fold .premiere-art{background:linear-gradient(145deg,#193c3e,#326760)}
+.premiere-fold i{width:26%;height:60%;left:15%;top:18%;background:repeating-linear-gradient(#d0fbcd 0 5px,#cef5c9 6px 7px);transform:skewY(18deg);box-shadow:0 .4rem .8rem #102a35}
+.premiere-fold i:nth-child(2){left:40%;transform:skewY(-18deg);background:repeating-linear-gradient(#92c0ab 0 5px,#8cb9aa 6px 7px)}
+.premiere-fold i:nth-child(3){left:65%;transform:skewY(18deg)}
+.premiere-wing .premiere-art{background:radial-gradient(circle at 49% 67%,#b27194,#462143 62%,#241829)}
+.premiere-wing i{width:34%;height:47%;left:14%;top:19%;transform:rotate(-25deg);border-radius:0 95% 12% 96%;background:repeating-linear-gradient(32deg,#ffe3eb 0 3px,#ca92b0 4px 5px)}
+.premiere-wing i:nth-child(2){left:52%;transform:scaleX(-1) rotate(-25deg)}
+.premiere-wing i:nth-child(3){width:13%;height:49%;left:43.5%;top:35%;border-radius:55% 55% 35% 35%;background:#ffdfdd;box-shadow:0 0 12px #ffcad5}
+.hub .hero{padding-top:clamp(2rem,5vw,4.8rem);padding-bottom:clamp(3.3rem,7vw,6.2rem)}
+@media(max-width:680px){.hub .hero{padding-top:1.8rem;gap:1.25rem}.hub .hero h1{font-size:clamp(2.8rem,11vw,4.4rem)}.hero-copy .lede{margin-block:.8rem}.premiere{min-height:5.25rem}.premiere-art{min-height:3.8rem}.premiere small{font-size:.77rem}}
+.premiere-path{font-size:.82rem;line-height:1.34;color:#e9d8d3;margin:0 .35rem .7rem}

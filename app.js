@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id), usd=new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'});
+const $=id=>document.getElementById(id), usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const personas=$('personas'); let indice=0;
 function agregar(){
  if(personas.children.length>=30)return;
@@ -8,9 +8,9 @@ function agregar(){
   const d=document.createElement('div'), l=document.createElement('label'), input=document.createElement('input');
   d.className='field';l.textContent=label;l.htmlFor=id;input.id=id;input.type=tipo;d.append(l,input);row.append(d);return input;
  };
- const nombre=crear('Nombre','text','n'+i);nombre.placeholder='Persona '+i;nombre.maxLength=50;
- const parte=crear('Partes','number','p'+i);parte.value='1';parte.min='1';parte.max='100';parte.required=true;
- const b=document.createElement('button');b.type='button';b.className='remove';b.textContent='Quitar';b.setAttribute('aria-label','Quitar persona '+i);
+ const nombre=crear('Name','text','n'+i);nombre.placeholder='Person '+i;nombre.maxLength=50;
+ const parte=crear('Shares','number','p'+i);parte.value='1';parte.min='1';parte.max='100';parte.required=true;
+ const b=document.createElement('button');b.type='button';b.className='remove';b.textContent='Remove';b.setAttribute('aria-label','Remove person '+i);
  b.onclick=()=>{if(personas.children.length>1){row.remove();editar();}};row.append(b);personas.append(row);editar();
 }
 function editar(){
@@ -21,7 +21,7 @@ function editar(){
 function centavos(valor,campo,opcional=false){
  const v=valor.trim();
  if(!v&&opcional)return 0n;
- if(!/^\d{1,8}(?:[.,]\d{1,2})?$/.test(v))throw new Error(campo+': escriba un importe sin separadores de miles, con hasta dos decimales.');
+ if(!/^\d{1,8}(?:[.,]\d{1,2})?$/.test(v))throw new Error(campo+': enter an amount with up to two decimal places and no thousands separators.');
  const [i,d='']=v.split(/[.,]/);return BigInt(i)*100n+BigInt(d.padEnd(2,'0'));
 }
 const formato=n=>usd.format(Number(n)/100);
@@ -30,12 +30,12 @@ $('form').addEventListener('input',()=>{$('resultado').hidden=true;$('error').hi
 $('form').addEventListener('submit',e=>{
  e.preventDefault();$('error').hidden=true;
  try{
-  const base=centavos($('subtotal').value,'Subtotal'), imp=centavos($('impuesto').value,'Impuesto',true), prop=centavos($('propina').value,'Propina',true);
+  const base=centavos($('subtotal').value,'Subtotal'), imp=centavos($('impuesto').value,'Tax',true), prop=centavos($('propina').value,'Tip',true);
   const total=base+imp+prop;
   const p=[...personas.children].map((r,i)=>{
    const [n,s]=r.querySelectorAll('input');const peso=Number(s.value);
-   if(!Number.isInteger(peso)||peso<1||peso>100)throw new Error('Las partes deben ser números enteros entre 1 y 100.');
-   return {i,nombre:n.value.trim()||'Persona '+(i+1),peso:BigInt(peso)};
+   if(!Number.isInteger(peso)||peso<1||peso>100)throw new Error('Shares must be whole numbers from 1 to 100.');
+   return {i,nombre:n.value.trim()||'Person '+(i+1),peso:BigInt(peso)};
   });
   const divisor=p.reduce((a,b)=>a+b.peso,0n);
   for(const a of p){const n=total*a.peso;a.monto=n/divisor;a.resto=n%divisor;}
@@ -46,7 +46,7 @@ $('form').addEventListener('submit',e=>{
    const r=document.createElement('div'),n=document.createElement('span'),m=document.createElement('strong');
    r.className='split';n.textContent=a.nombre;m.textContent=formato(a.monto);r.append(n,m);return r;
   }));
-  $('detalle').textContent='Subtotal '+formato(base)+' · Impuesto '+formato(imp)+' · Propina '+formato(prop)+'. Los centavos sobrantes se asignan a las partes con mayor resto.';
+  $('detalle').textContent='Subtotal '+formato(base)+' · Tax '+formato(imp)+' · Tip '+formato(prop)+'. Any leftover cents go to the shares that were rounded down the most.';
   $('resultado').hidden=false;
  }catch(err){$('resultado').hidden=true;$('error').textContent=err.message;$('error').hidden=false;}
 });
