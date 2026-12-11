@@ -1,11 +1,47 @@
-# Tab Split
+<div align="center">
 
-Enter a subtotal, optional tax and tip, and the shares for each person. The results reconcile to the cent.
+# 🧾 Divide la Cuenta
 
-[Try the live demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/divide-la-cuenta/) · [Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
+**Cuentas claras, amistades largas. Exacto al centavo.**
 
-## Run it locally
+[![Demo](https://img.shields.io/badge/▶_Demo-en_vivo-ff3d81?style=for-the-badge)](https://juanogloja.github.io/divide-la-cuenta/) [![Instagram](https://img.shields.io/badge/@diegx__xd__gl-Sígueme-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/diegx_xd_gl/) [![Stars](https://img.shields.io/github/stars/Juanogloja/divide-la-cuenta?style=for-the-badge&color=ffa53b)](https://github.com/Juanogloja/divide-la-cuenta/stargazers)
 
-From this folder, run `python3 -m http.server 8080` and open http://localhost:8080/. No package install or API key is needed.
+<a href="https://juanogloja.github.io/divide-la-cuenta/"><img src="assets/screenshot.jpg" alt="Captura de Divide la Cuenta" width="820"></a>
 
-Made something cool? Tag **[@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** on Instagram.
+### [👉 Pruébalo gratis aquí](https://juanogloja.github.io/divide-la-cuenta/)
+
+</div>
+
+## ✨ Qué tiene
+
+- A partes iguales (con “partes” por persona) o por consumo
+- Asigna cada plato a quien lo comió
+- IVA, servicio y propina rápida
+- 7 monedas
+- Cálculo exacto con enteros: la suma siempre cuadra
+- Mándalo al grupo de WhatsApp en 1 toque
+
+Todo funciona en tu navegador: sin cuenta, sin anuncios y sin subir tus datos a ningún servidor.
+
+## 💜 ¿Te gustó?
+
+- ⭐ **Dale una estrella** a este repo: ayuda a que más gente lo encuentre.
+- 📸 **Sígueme en Instagram [@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)**: publico un proyecto nuevo cada día.
+- 🏷️ Si lo usas, **etiquétame en tu historia** y la comparto.
+- 🧪 Mira todos los proyectos en **[Juano Labs](https://juanogloja.github.io/juano/)**.
+
+## 🛠️ Ejecutarlo en tu compu
+
+```sh
+git clone https://github.com/Juanogloja/divide-la-cuenta.git
+cd divide-la-cuenta
+python -m http.server 8080
+```
+
+Abre http://localhost:8080. Es HTML, CSS y JavaScript puro: sin instalar nada ni compilar.
+
+## 🇬🇧 In English
+
+Bill splitter that is exact to the cent (integer math + largest-remainder rounding): equal shares or per-item, tax, service and tip, with a WhatsApp-ready summary.
+
+**[Live demo](https://juanogloja.github.io/divide-la-cuenta/)** · Made by [@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/) · Part of [Juano Labs](https://juanogloja.github.io/juano/), a new open-source mini project every day. If you like it, a ⭐ really helps!
